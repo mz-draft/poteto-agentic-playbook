@@ -1,5 +1,8 @@
 # Poteto Agentic Playbook
 
+[![Organization](https://img.shields.io/badge/org-mozhulabs-0ea5e9)](https://mz-draft.github.io/) [![GitHub Org](https://img.shields.io/badge/github-mz--draft-111827?logo=github)](https://github.com/mz-draft)
+
+
 An open-source Agent Skill for clearer requirements, leaner AI agents and bots, and higher-trust engineering.
 
 一个开放源代码的 Agent Skill，用于更清晰地澄清需求、设计更精简的 AI Agent / Bot，以及进行更高信任度的软件工程。
