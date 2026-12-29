@@ -37,6 +37,10 @@ poteto-agentic-playbook/
 │           └── references/
 │               ├── prompting-patterns.md
 │               └── high-trust-engineering.md
+├── lib/
+│   └── index.js              # DSH 插件入口：把上面的 Skill 注册进 DSH
+├── cordis.patch.yml          # DSH 插件挂载声明
+├── package.json              # 声明 dsh.bundle，使仓库可被 dsh plugin add 安装
 ├── README.md
 ├── LICENSE
 └── .gitignore
@@ -45,6 +49,8 @@ poteto-agentic-playbook/
 ### 安装
 
 以下命令均从本仓库根目录执行。复制完成后，请确认目标目录中存在 `poteto-agentic-playbook/SKILL.md`。
+
+> 在 DeepSeek Harness 里使用，推荐直接按「DeepSeek Harness（DSH）」一节把本仓库当插件安装，插件会自动注册 Skill，无需手动复制文件。
 
 #### 项目级：`.agents/skills/`
 
@@ -57,7 +63,25 @@ cp -R .agents/skills/poteto-agentic-playbook <your-project>/.agents/skills/
 
 #### DeepSeek Harness（DSH）
 
-DSH 会从以下位置发现 Skill：
+**方式一：作为 DSH 插件安装（推荐）**
+
+本仓库同时是一个 DSH 插件包（`package.json` 声明了 `dsh.bundle`）。安装后插件会把 `poteto-agentic-playbook` 注册为 DSH 的内嵌 Skill，新开会话即可使用。
+
+在 DSH 桌面版的「设置 → 插件 → 安装插件」中填入：
+
+```text
+github:mz-draft/poteto-agentic-playbook
+```
+
+或者使用命令行：
+
+```bash
+dsh plugin --profile <profile> add github:mz-draft/poteto-agentic-playbook
+```
+
+**方式二：手动复制 Skill 文件**
+
+DSH 也会从以下位置发现本地 Skill：
 
 | 范围 | 目录 |
 |---|---|
@@ -166,6 +190,8 @@ poteto-agentic-playbook/
 
 Run these commands from the repository root. After copying, verify that `poteto-agentic-playbook/SKILL.md` exists in the target directory.
 
+> Using DeepSeek Harness? The recommended route is the plugin install in the “DeepSeek Harness (DSH)” section below: the plugin registers the Skill automatically, with no file copying.
+
 #### Project level: `.agents/skills/`
 
 Place the Skill in a project's `.agents/skills/` directory (discovered automatically by DeepSeek Harness and other compatible agents):
@@ -177,7 +203,25 @@ cp -R .agents/skills/poteto-agentic-playbook <your-project>/.agents/skills/
 
 #### DeepSeek Harness (DSH)
 
-DSH discovers Skills in these locations:
+**Option 1: install as a DSH plugin (recommended)**
+
+This repository is also a DSH plugin package (its `package.json` declares `dsh.bundle`). Once installed, the plugin registers `poteto-agentic-playbook` as a bundled DSH Skill; start a new session to use it.
+
+In DSH Desktop, open **Settings → Plugins → Install plugin** and enter:
+
+```text
+github:mz-draft/poteto-agentic-playbook
+```
+
+Or from the command line:
+
+```bash
+dsh plugin --profile <profile> add github:mz-draft/poteto-agentic-playbook
+```
+
+**Option 2: copy the Skill files manually**
+
+DSH also discovers local Skills in these locations:
 
 | Scope | Directory |
 |---|---|

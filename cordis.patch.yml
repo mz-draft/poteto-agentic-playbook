@@ -1,0 +1,5 @@
+# Bundle layer for dsh-poteto-agentic-playbook.
+# Registers a skill provider that serves the packaged Poteto Agentic Playbook skill.
+- insert:
+    - id: poteto-agentic-playbook
+      name: dsh-poteto-agentic-playbook

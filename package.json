@@ -1,0 +1,38 @@
+{
+  "name": "dsh-poteto-agentic-playbook",
+  "version": "0.1.0",
+  "description": "Poteto Agentic Playbook as a DeepSeek Harness skill: outcome-first requirements, single-question clarification, lean agent design, and evidence-based engineering.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    ".agents/skills/poteto-agentic-playbook",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "agent-skill",
+    "workflow"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mz-draft/poteto-agentic-playbook.git"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
